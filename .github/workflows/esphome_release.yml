@@ -41,7 +41,7 @@ jobs:
                   || github.event.pull_request.merge_commit_sha }}
 
       - name: Build Firmware
-        uses: esphome/build-action@ae5408cdbc4f70692bf8e345c4982bca05a93667 # v8.1.0
+        uses: esphome/build-action@1ea591a88df2ba3f54cdb205620eefea29400d2e # v8.2.0
         id: esphome-build
         with:
           yaml-file: esphome/metro-display.factory.yaml
@@ -119,7 +119,7 @@ jobs:
           path: ./release-assets
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: esphome-${{ needs.build-firmware.outputs.project_version }}
